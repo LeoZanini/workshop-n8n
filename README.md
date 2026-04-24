@@ -23,7 +23,7 @@ docker compose up -d
 ### 1. Clone o repositório
 
 ```bash
-git clone <url-do-repositorio>
+git clone https://github.com/LeoZanini/workshop-n8n.git
 cd workshop-n8n
 ```
 
