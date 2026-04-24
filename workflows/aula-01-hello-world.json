@@ -1,0 +1,100 @@
+{
+  "name": "Aula 01 - Hello World",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🎓 Aula 01 — Hello World\n\nBem-vindo ao workshop de n8n!\n\nNesta aula você vai entender como um workflow funciona na prática:\n\n1. **Trigger** — o que dá início ao fluxo\n2. **Nó de processamento** — o que transforma ou cria dados\n3. **Execução manual** — como testar durante o desenvolvimento\n\n---\n\n➡️ Clique em **\"Test workflow\"** no canto inferior direito para rodar.",
+        "height": 280,
+        "width": 400,
+        "color": 7
+      },
+      "id": "a1b2c3d4-0001-0001-0001-000000000001",
+      "name": "📌 Sobre esta aula",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {},
+      "id": "a1b2c3d4-0001-0001-0001-000000000002",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "content": "**Manual Trigger**\n\nEste nó inicia o workflow quando você clica em \"Test workflow\". Em produção você trocaria por um Webhook, Schedule, etc.",
+        "height": 120,
+        "width": 260
+      },
+      "id": "a1b2c3d4-0001-0001-0001-000000000003",
+      "name": "Sticky Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [460, 140]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "field-001",
+              "name": "mensagem",
+              "value": "Olá, Workshop n8n! 🚀",
+              "type": "string"
+            },
+            {
+              "id": "field-002",
+              "name": "autor",
+              "value": "={{ $now.toFormat('dd/MM/yyyy HH:mm') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a1b2c3d4-0001-0001-0001-000000000004",
+      "name": "Edit Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [720, 300]
+    },
+    {
+      "parameters": {
+        "content": "**Edit Fields (Set)**\n\nCria ou sobrescreve campos no item.\n\n- `mensagem` → texto fixo\n- `autor` → expressão dinâmica com a data/hora atual\n\n💡 O `={{ }}` indica uma **expressão** JavaScript.",
+        "height": 160,
+        "width": 280
+      },
+      "id": "a1b2c3d4-0001-0001-0001-000000000005",
+      "name": "Sticky Note 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [680, 120]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "instanceId": "workshop-n8n-boilerplate"
+  },
+  "tags": [
+    { "name": "workshop" },
+    { "name": "aula-01" }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "name": "Aula 02 - HTTP Request",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🌐 Aula 02 — HTTP Request\n\nNesta aula você vai aprender a chamar APIs externas.\n\nVamos consumir a API pública **JSONPlaceholder** (sem autenticação) para simular uma integração real.\n\n**Conceitos desta aula:**\n- Nó HTTP Request\n- Métodos GET / POST\n- Como inspecionar a resposta\n- Como usar dados da resposta nos próximos nós\n\n---\n\n➡️ Clique em **\"Test workflow\"** para executar.",
+        "height": 300,
+        "width": 420,
+        "color": 4
+      },
+      "id": "b2c3d4e5-0002-0002-0002-000000000001",
+      "name": "📌 Sobre esta aula",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {},
+      "id": "b2c3d4e5-0002-0002-0002-000000000002",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://jsonplaceholder.typicode.com/posts/1",
+        "options": {}
+      },
+      "id": "b2c3d4e5-0002-0002-0002-000000000003",
+      "name": "Buscar Post",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [720, 300]
+    },
+    {
+      "parameters": {
+        "content": "**HTTP Request — GET**\n\nBusca o post de ID 1 na API pública JSONPlaceholder.\n\nA resposta vem como JSON e vira automaticamente os campos do item no n8n.\n\n🔍 Clique no nó após executar para ver o output.",
+        "height": 160,
+        "width": 280
+      },
+      "id": "b2c3d4e5-0002-0002-0002-000000000004",
+      "name": "Sticky Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [680, 120]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "field-001",
+              "name": "titulo",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "field-002",
+              "name": "corpo",
+              "value": "={{ $json.body }}",
+              "type": "string"
+            },
+            {
+              "id": "field-003",
+              "name": "usuario_id",
+              "value": "={{ $json.userId }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b2c3d4e5-0002-0002-0002-000000000005",
+      "name": "Mapear Campos",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [940, 300]
+    },
+    {
+      "parameters": {
+        "content": "**Mapeando a resposta**\n\nUsando `$json.campo` para pegar campos da resposta e renomeá-los.\n\nAqui extraímos só o que interessa da API e descartamos o resto.",
+        "height": 140,
+        "width": 260
+      },
+      "id": "b2c3d4e5-0002-0002-0002-000000000006",
+      "name": "Sticky Note 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [900, 120]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Buscar Post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar Post": {
+      "main": [
+        [
+          {
+            "node": "Mapear Campos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "instanceId": "workshop-n8n-boilerplate"
+  },
+  "tags": [
+    { "name": "workshop" },
+    { "name": "aula-02" }
+  ]
+}
