@@ -3,3 +3,9 @@
 
 # Diretório de dados local (caso use bind mount em vez de volume Docker)
 n8n_data/
+.vscode
+excalidraw-mcp-extracted
+excalidraw-mcp-app.mcpb
+excalidraw-mcp-app.zip
+docs
+aula
