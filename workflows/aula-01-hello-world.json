@@ -3,36 +3,45 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## 🎓 Aula 01 — Hello World\n\nBem-vindo ao workshop de n8n!\n\nNesta aula você vai entender como um workflow funciona na prática:\n\n1. **Trigger** — o que dá início ao fluxo\n2. **Nó de processamento** — o que transforma ou cria dados\n3. **Execução manual** — como testar durante o desenvolvimento\n\n---\n\n➡️ Clique em **\"Test workflow\"** no canto inferior direito para rodar.",
+        "content": "##  Hello World\n\nBem-vindo ao workshop de n8n!\n\nNesta aula você vai entender como um workflow funciona na prática:\n\n1. **Trigger**: o que dá início ao fluxo\n2. **Nó de processamento**: o que transforma ou cria dados\n3. **Execução manual**: como testar durante o desenvolvimento\n\n---\n\n➡️ Clique em **\"Test workflow\"** no canto inferior direito para rodar.",
         "height": 280,
-        "width": 400,
+        "width": 384,
         "color": 7
       },
-      "id": "a1b2c3d4-0001-0001-0001-000000000001",
+      "id": "af93af64-ed4e-4eec-9991-6f130c0a8a90",
       "name": "📌 Sobre esta aula",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
-      "position": [0, 0]
+      "position": [
+        1072,
+        -400
+      ]
     },
     {
       "parameters": {},
-      "id": "a1b2c3d4-0001-0001-0001-000000000002",
+      "id": "967e4534-8798-4692-9142-e059435d794d",
       "name": "Manual Trigger",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
-      "position": [500, 300]
+      "position": [
+        1088,
+        -80
+      ]
     },
     {
       "parameters": {
         "content": "**Manual Trigger**\n\nEste nó inicia o workflow quando você clica em \"Test workflow\". Em produção você trocaria por um Webhook, Schedule, etc.",
-        "height": 120,
-        "width": 260
+        "height": 136,
+        "width": 212
       },
-      "id": "a1b2c3d4-0001-0001-0001-000000000003",
+      "id": "02b0bd42-e93d-413e-8426-5bdb61d8d974",
       "name": "Sticky Note 1",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
-      "position": [460, 140]
+      "position": [
+        1056,
+        80
+      ]
     },
     {
       "parameters": {
@@ -41,12 +50,12 @@
             {
               "id": "field-001",
               "name": "mensagem",
-              "value": "Olá, Workshop n8n! 🚀",
+              "value": "Olá, Workshop n8n! ",
               "type": "string"
             },
             {
               "id": "field-002",
-              "name": "autor",
+              "name": "exec",
               "value": "={{ $now.toFormat('dd/MM/yyyy HH:mm') }}",
               "type": "string"
             }
@@ -54,25 +63,32 @@
         },
         "options": {}
       },
-      "id": "a1b2c3d4-0001-0001-0001-000000000004",
+      "id": "9fb09841-160e-4fb1-a7ac-f4d928b9266e",
       "name": "Edit Fields",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
-      "position": [720, 300]
+      "position": [
+        1360,
+        -80
+      ]
     },
     {
       "parameters": {
-        "content": "**Edit Fields (Set)**\n\nCria ou sobrescreve campos no item.\n\n- `mensagem` → texto fixo\n- `autor` → expressão dinâmica com a data/hora atual\n\n💡 O `={{ }}` indica uma **expressão** JavaScript.",
-        "height": 160,
-        "width": 280
+        "content": "**Edit Fields (Set)**\n\nCria ou sobrescreve campos no item.\n\n- `mensagem` → texto fixo\n- `exec` → expressão dinâmica com a data/hora atual\n\n💡 O `={{ }}` indica uma **expressão** JavaScript.",
+        "height": 176,
+        "width": 424
       },
-      "id": "a1b2c3d4-0001-0001-0001-000000000005",
+      "id": "42275292-2e2c-44fd-a7d6-0fc83da7d235",
       "name": "Sticky Note 2",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
-      "position": [680, 120]
+      "position": [
+        1296,
+        80
+      ]
     }
   ],
+  "pinData": {},
   "connections": {
     "Manual Trigger": {
       "main": [
@@ -88,13 +104,26 @@
   },
   "active": false,
   "settings": {
-    "executionOrder": "v1"
+    "executionOrder": "v1",
+    "binaryMode": "separate"
   },
+  "versionId": "e5bdacca-5555-46a1-9ca4-98162a6cf4d5",
   "meta": {
-    "instanceId": "workshop-n8n-boilerplate"
+    "instanceId": "08e2d0dfd8aa9418ad89d1d8d6753f5fa53ec76960c346b620073cab6e548c07"
   },
+  "id": "dSfJ4bltnF3nc4Kj",
   "tags": [
-    { "name": "workshop" },
-    { "name": "aula-01" }
+    {
+      "name": "workshop",
+      "id": "din85kJLFM5M6u56",
+      "updatedAt": "2026-04-25T10:12:54.247Z",
+      "createdAt": "2026-04-25T10:12:54.247Z"
+    },
+    {
+      "name": "aula-01",
+      "id": "JBQNos0ZgGF8Q3d8",
+      "updatedAt": "2026-04-25T10:12:54.209Z",
+      "createdAt": "2026-04-25T10:12:54.209Z"
+    }
   ]
 }

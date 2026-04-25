@@ -1,0 +1,1279 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://excalidraw.com",
+  "elements": [
+    {
+      "type": "rectangle",
+      "id": "bg_n8n",
+      "x": 28.571428571428555,
+      "y": 30,
+      "width": 580,
+      "height": 760,
+      "angle": 0,
+      "strokeColor": "#8b5cf6",
+      "backgroundColor": "#e5dbff",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 35,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1,
+      "version": 4,
+      "versionNonce": 52552342,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1777119221421,
+      "link": null,
+      "locked": false,
+      "index": "b1N"
+    },
+    {
+      "type": "text",
+      "id": "lbl_bg_n8n",
+      "x": 150,
+      "y": 44,
+      "width": 300,
+      "height": 32,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 2,
+      "version": 3,
+      "versionNonce": 1603758486,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1777119154175,
+      "link": null,
+      "locked": false,
+      "text": "⚙️  n8n — O Backend",
+      "fontSize": 24,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "⚙️  n8n — O Backend",
+      "lineHeight": 1.25,
+      "index": "b1O",
+      "autoResize": true
+    },
+    {
+      "type": "rectangle",
+      "id": "bg_data",
+      "x": 670,
+      "y": 30,
+      "width": 620,
+      "height": 760,
+      "angle": 0,
+      "strokeColor": "#22c55e",
+      "backgroundColor": "#d3f9d8",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 35,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 3,
+      "version": 3,
+      "versionNonce": 387850954,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1777119154175,
+      "link": null,
+      "locked": false,
+      "index": "b1P"
+    },
+    {
+      "type": "text",
+      "id": "lbl_bg_data",
+      "x": 740,
+      "y": 44,
+      "width": 400,
+      "height": 32,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 4,
+      "version": 3,
+      "versionNonce": 190957270,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1777119154175,
+      "link": null,
+      "locked": false,
+      "text": "🗄  Infraestrutura de Dados",
+      "fontSize": 24,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "🗄  Infraestrutura de Dados",
+      "lineHeight": 1.25,
+      "index": "b1Q",
+      "autoResize": true
+    },
+    {
+      "type": "rectangle",
+      "id": "bg_evo",
+      "x": 50,
+      "y": 840,
+      "width": 1220,
+      "height": 260,
+      "angle": 0,
+      "strokeColor": "#4a9eed",
+      "backgroundColor": "#dbe4ff",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 35,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 5,
+      "version": 3,
+      "versionNonce": 698562954,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1777119154175,
+      "link": null,
+      "locked": false,
+      "index": "b1R"
+    },
+    {
+      "type": "text",
+      "id": "lbl_bg_evo",
+      "x": 580,
+      "y": 852.1428571428571,
+      "width": 185.9759063720703,
+      "height": 30,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 6,
+      "version": 84,
+      "versionNonce": 1355228042,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1777119240003,
+      "link": null,
+      "locked": false,
+      "text": "  Evolution API",
+      "fontSize": 24,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "  Evolution API",
+      "lineHeight": 1.25,
+      "index": "b1S",
+      "autoResize": true
+    },
+    {
+      "type": "rectangle",
+      "id": "n8n_editor",
+      "x": 40.85714285714289,
+      "y": 100,
+      "width": 527.1428571428571,
+      "height": 220,
+      "angle": 0,
+      "strokeColor": "#8b5cf6",
+      "backgroundColor": "#d0bfff",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 10,
+      "version": 21,
+      "versionNonce": 146323786,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "id": "a1",
+          "type": "arrow"
+        },
+        {
+          "id": "a6",
+          "type": "arrow"
+        },
+        {
+          "id": "lbl_n8n_editor",
+          "type": "text"
+        }
+      ],
+      "updated": 1777119219421,
+      "link": null,
+      "locked": false,
+      "index": "b1T"
+    },
+    {
+      "type": "text",
+      "id": "lbl_n8n_editor",
+      "x": 110.70519801548551,
+      "y": 114.375,
+      "width": 387.4467468261719,
+      "height": 191.25,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 11,
+      "version": 26,
+      "versionNonce": 1755774986,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1777119219421,
+      "link": null,
+      "locked": false,
+      "containerId": "n8n_editor",
+      "text": "n8n Editor  (port 5678)\n\nPra que serve?\nInterface visual de criação de workflows\n\nO que resolve?\nSubstitui código manual: conecta APIs,\ntrata dados e automatiza processos\nsem precisar de um dev para cada integração",
+      "fontSize": 17,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "originalText": "n8n Editor  (port 5678)\n\nPra que serve?\nInterface visual de criação de workflows\n\nO que resolve?\nSubstitui código manual: conecta APIs,\ntrata dados e automatiza processos\nsem precisar de um dev para cada integração",
+      "lineHeight": 1.25,
+      "index": "b1U",
+      "autoResize": true
+    },
+    {
+      "type": "rectangle",
+      "id": "n8n_worker",
+      "x": 101.42857142857139,
+      "y": 380,
+      "width": 468.5714285714286,
+      "height": 200,
+      "angle": 0,
+      "strokeColor": "#8b5cf6",
+      "backgroundColor": "#eebefa",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 20,
+      "version": 39,
+      "versionNonce": 1594759562,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "id": "a2",
+          "type": "arrow"
+        },
+        {
+          "id": "a3",
+          "type": "arrow"
+        },
+        {
+          "id": "lbl_n8n_worker",
+          "type": "text"
+        },
+        {
+          "id": "a6",
+          "type": "arrow"
+        }
+      ],
+      "updated": 1777119228067,
+      "link": null,
+      "locked": false,
+      "index": "b1V"
+    },
+    {
+      "type": "text",
+      "id": "lbl_n8n_worker",
+      "x": 132.69188581194194,
+      "y": 395,
+      "width": 406.0447998046875,
+      "height": 170,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 21,
+      "version": 41,
+      "versionNonce": 1494092810,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1777119224015,
+      "link": null,
+      "locked": false,
+      "containerId": "n8n_worker",
+      "text": "n8n Worker\n\nPra que serve?\nExecuta os workflows em segundo plano\n\nO que resolve?\nSepara a UI da execução — workflows pesados\nnão travam o editor",
+      "fontSize": 17,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "originalText": "n8n Worker\n\nPra que serve?\nExecuta os workflows em segundo plano\n\nO que resolve?\nSepara a UI da execução — workflows pesados\nnão travam o editor",
+      "lineHeight": 1.25,
+      "index": "b1W",
+      "autoResize": true
+    },
+    {
+      "type": "rectangle",
+      "id": "redis",
+      "x": 700,
+      "y": 100,
+      "width": 560,
+      "height": 220,
+      "angle": 0,
+      "strokeColor": "#ef4444",
+      "backgroundColor": "#ffc9c9",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 30,
+      "version": 3,
+      "versionNonce": 156855754,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "id": "a1",
+          "type": "arrow"
+        },
+        {
+          "id": "a4",
+          "type": "arrow"
+        },
+        {
+          "id": "lbl_redis",
+          "type": "text"
+        }
+      ],
+      "updated": 1777119154175,
+      "link": null,
+      "locked": false,
+      "index": "b1X"
+    },
+    {
+      "type": "text",
+      "id": "lbl_redis",
+      "x": 710,
+      "y": 108,
+      "width": 540,
+      "height": 200,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 31,
+      "version": 3,
+      "versionNonce": 1704242134,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1777119154175,
+      "link": null,
+      "locked": false,
+      "containerId": "redis",
+      "text": "Redis 7  (DB0: fila · DB6: cache Evo)\n\nPra que serve?\nFila de tarefas com Bull Queue\n\nO que resolve?\nGarante ordem de execução dos workflows.\nSe o worker cair, o job não se perde —\nele volta quando o worker reiniciar",
+      "fontSize": 17,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "originalText": "Redis 7  (DB0: fila · DB6: cache Evo)\n\nPra que serve?\nFila de tarefas com Bull Queue\n\nO que resolve?\nGarante ordem de execução dos workflows.\nSe o worker cair, o job não se perde —\nele volta quando o worker reiniciar",
+      "lineHeight": 1.25,
+      "index": "b1Y",
+      "autoResize": true
+    },
+    {
+      "type": "rectangle",
+      "id": "postgres",
+      "x": 700,
+      "y": 378.75,
+      "width": 560,
+      "height": 200,
+      "angle": 0,
+      "strokeColor": "#22c55e",
+      "backgroundColor": "#b2f2bb",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 40,
+      "version": 4,
+      "versionNonce": 424421450,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "id": "a2",
+          "type": "arrow"
+        },
+        {
+          "id": "a4",
+          "type": "arrow"
+        },
+        {
+          "id": "lbl_postgres",
+          "type": "text"
+        }
+      ],
+      "updated": 1777119196215,
+      "link": null,
+      "locked": false,
+      "index": "b1Z"
+    },
+    {
+      "type": "text",
+      "id": "lbl_postgres",
+      "x": 710,
+      "y": 386.75,
+      "width": 540,
+      "height": 180,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 41,
+      "version": 4,
+      "versionNonce": 318017290,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1777119196215,
+      "link": null,
+      "locked": false,
+      "containerId": "postgres",
+      "text": "PostgreSQL 16  (n8n DB + evolution DB)\n\nPra que serve?\nArmazena tudo: workflows, execuções,\ncredenciais e sessões WhatsApp\n\nO que resolve?\nHistórico completo de cada execução —\nauditoria, debug e rastreabilidade total",
+      "fontSize": 17,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "originalText": "PostgreSQL 16  (n8n DB + evolution DB)\n\nPra que serve?\nArmazena tudo: workflows, execuções,\ncredenciais e sessões WhatsApp\n\nO que resolve?\nHistórico completo de cada execução —\nauditoria, debug e rastreabilidade total",
+      "lineHeight": 1.25,
+      "index": "b1a",
+      "autoResize": true
+    },
+    {
+      "type": "rectangle",
+      "id": "evo",
+      "x": 80,
+      "y": 890,
+      "width": 560,
+      "height": 170,
+      "angle": 0,
+      "strokeColor": "#4a9eed",
+      "backgroundColor": "#a5d8ff",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 50,
+      "version": 3,
+      "versionNonce": 251396938,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "id": "a3",
+          "type": "arrow"
+        },
+        {
+          "id": "a5",
+          "type": "arrow"
+        },
+        {
+          "id": "a6",
+          "type": "arrow"
+        },
+        {
+          "id": "lbl_evo",
+          "type": "text"
+        }
+      ],
+      "updated": 1777119154175,
+      "link": null,
+      "locked": false,
+      "index": "b1b"
+    },
+    {
+      "type": "text",
+      "id": "lbl_evo",
+      "x": 90,
+      "y": 898,
+      "width": 540,
+      "height": 150,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 51,
+      "version": 3,
+      "versionNonce": 1898982998,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1777119154175,
+      "link": null,
+      "locked": false,
+      "containerId": "evo",
+      "text": "Evolution API v2  (port 8080)\n\nPra que serve?  Conectar ao WhatsApp via Baileys\nO que resolve?  Envia/recebe mensagens WhatsApp\npor HTTP — sem scraping, sem browser headless",
+      "fontSize": 17,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "originalText": "Evolution API v2  (port 8080)\n\nPra que serve?  Conectar ao WhatsApp via Baileys\nO que resolve?  Envia/recebe mensagens WhatsApp\npor HTTP — sem scraping, sem browser headless",
+      "lineHeight": 1.25,
+      "index": "b1c",
+      "autoResize": true
+    },
+    {
+      "type": "rectangle",
+      "id": "whatsapp",
+      "x": 740,
+      "y": 910,
+      "width": 480,
+      "height": 120,
+      "angle": 0,
+      "strokeColor": "#22c55e",
+      "backgroundColor": "#b2f2bb",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 60,
+      "version": 3,
+      "versionNonce": 468781578,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "id": "a5",
+          "type": "arrow"
+        },
+        {
+          "id": "lbl_wpp",
+          "type": "text"
+        }
+      ],
+      "updated": 1777119154175,
+      "link": null,
+      "locked": false,
+      "index": "b1d"
+    },
+    {
+      "type": "text",
+      "id": "lbl_wpp",
+      "x": 750,
+      "y": 930,
+      "width": 460,
+      "height": 80,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 61,
+      "version": 3,
+      "versionNonce": 520352662,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1777119154175,
+      "link": null,
+      "locked": false,
+      "containerId": "whatsapp",
+      "text": "📲 WhatsApp (Baileys WebSocket)\nA ponte real com o app do usuário final",
+      "fontSize": 18,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "originalText": "📲 WhatsApp (Baileys WebSocket)\nA ponte real com o app do usuário final",
+      "lineHeight": 1.25,
+      "index": "b1e",
+      "autoResize": true
+    },
+    {
+      "type": "rectangle",
+      "id": "browser",
+      "x": 58.57142857142861,
+      "y": 690,
+      "width": 320,
+      "height": 90,
+      "angle": 0,
+      "strokeColor": "#f59e0b",
+      "backgroundColor": "#fff3bf",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 70,
+      "version": 36,
+      "versionNonce": 50195414,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "id": "lbl_browser",
+          "type": "text"
+        }
+      ],
+      "updated": 1777119215900,
+      "link": null,
+      "locked": false,
+      "index": "b1f"
+    },
+    {
+      "type": "text",
+      "id": "lbl_browser",
+      "x": 68.57142857142861,
+      "y": 708,
+      "width": 300,
+      "height": 54,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 71,
+      "version": 35,
+      "versionNonce": 154385226,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1777119203863,
+      "link": null,
+      "locked": false,
+      "containerId": "browser",
+      "text": "🌐 Browser / Dev\nacessa localhost:5678",
+      "fontSize": 18,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "originalText": "🌐 Browser / Dev\nacessa localhost:5678",
+      "lineHeight": 1.25,
+      "index": "b1g",
+      "autoResize": true
+    },
+    {
+      "type": "arrow",
+      "id": "a1",
+      "x": 574,
+      "y": 209.95568448972725,
+      "width": 119.99999999999989,
+      "height": 0.0009013618701487758,
+      "angle": 0,
+      "strokeColor": "#8b5cf6",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 100,
+      "version": 20,
+      "versionNonce": 681471690,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1777119219421,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          119.99999999999989,
+          -0.0009013618701487758
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": {
+        "mode": "orbit",
+        "elementId": "n8n_editor",
+        "fixedPoint": [
+          0.5001922337562473,
+          0.4998077662437526
+        ]
+      },
+      "endBinding": {
+        "mode": "orbit",
+        "elementId": "redis",
+        "fixedPoint": [
+          0.4997847081257307,
+          0.4997847081257306
+        ]
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "label": {
+        "text": "enfileira job (Bull RPUSH)",
+        "fontSize": 16
+      },
+      "index": "b1h",
+      "moveMidPointsWithElement": false
+    },
+    {
+      "type": "arrow",
+      "id": "a2",
+      "x": 576,
+      "y": 479.49366953130914,
+      "width": 118,
+      "height": 0.22985545815396335,
+      "angle": 0,
+      "strokeColor": "#22c55e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 101,
+      "version": 39,
+      "versionNonce": 272890570,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1777119224015,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          118,
+          -0.22985545815396335
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": {
+        "mode": "orbit",
+        "elementId": "n8n_worker",
+        "fixedPoint": [
+          0.5001922337562474,
+          0.49980776624375295
+        ]
+      },
+      "endBinding": {
+        "mode": "orbit",
+        "elementId": "postgres",
+        "fixedPoint": [
+          0.4997847081257307,
+          0.4997847081257305
+        ]
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "label": {
+        "text": "salva execução",
+        "fontSize": 16
+      },
+      "index": "b1i",
+      "moveMidPointsWithElement": false
+    },
+    {
+      "type": "arrow",
+      "id": "a4",
+      "x": 979.9013963764049,
+      "y": 326,
+      "width": 0.0016228746795832194,
+      "height": 46.75,
+      "angle": 0,
+      "strokeColor": "#ef4444",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 102,
+      "version": 4,
+      "versionNonce": 1320146058,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1777119196216,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.0016228746795832194,
+          46.75
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": {
+        "mode": "orbit",
+        "elementId": "redis",
+        "fixedPoint": [
+          0.4998167338642497,
+          0.5001832661357504
+        ]
+      },
+      "endBinding": {
+        "mode": "orbit",
+        "elementId": "postgres",
+        "fixedPoint": [
+          0.49983338887037587,
+          0.49983338887037576
+        ]
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "label": {
+        "text": "worker consome (BLPOP)",
+        "fontSize": 16
+      },
+      "index": "b1j",
+      "moveMidPointsWithElement": false
+    },
+    {
+      "type": "arrow",
+      "id": "a3",
+      "x": 471.39785864820294,
+      "y": 586,
+      "width": 7.676239316839201,
+      "height": 305.142857142857,
+      "angle": 0,
+      "strokeColor": "#4a9eed",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 103,
+      "version": 169,
+      "versionNonce": 1735750794,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1777119249917,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          7.676239316839201,
+          305.142857142857
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": {
+        "elementId": "n8n_worker",
+        "mode": "orbit",
+        "fixedPoint": [
+          0.7869589698689107,
+          0.7869589698689106
+        ]
+      },
+      "endBinding": {
+        "elementId": "evo",
+        "mode": "inside",
+        "fixedPoint": [
+          0.7126323177947181,
+          0.006722689075629392
+        ]
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "label": {
+        "text": "POST /message/send",
+        "fontSize": 16
+      },
+      "index": "b1k",
+      "moveMidPointsWithElement": false
+    },
+    {
+      "type": "arrow",
+      "id": "a5",
+      "x": 640,
+      "y": 970,
+      "width": 100,
+      "height": 0,
+      "angle": 0,
+      "strokeColor": "#22c55e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 104,
+      "version": 3,
+      "versionNonce": 719238410,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1777119154175,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          100,
+          0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": {
+        "mode": "orbit",
+        "elementId": "evo",
+        "fixedPoint": [
+          0.5295977119632704,
+          0.47040228803672934
+        ]
+      },
+      "endBinding": {
+        "mode": "orbit",
+        "elementId": "whatsapp",
+        "fixedPoint": [
+          0.4164306892760768,
+          0.4164306892760758
+        ]
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "label": {
+        "text": "WebSocket Baileys",
+        "fontSize": 16
+      },
+      "index": "b1l"
+    },
+    {
+      "type": "arrow",
+      "id": "a6",
+      "x": 521.6197349948244,
+      "y": 884,
+      "width": 6.719481293656713,
+      "height": 298,
+      "angle": 0,
+      "strokeColor": "#4a9eed",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "dashed",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 105,
+      "version": 213,
+      "versionNonce": 1005021898,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1777119245520,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -6.719481293656713,
+          -298
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": {
+        "elementId": "evo",
+        "mode": "orbit",
+        "fixedPoint": [
+          0.7902837920624153,
+          0.20971620793758347
+        ]
+      },
+      "endBinding": {
+        "elementId": "n8n_worker",
+        "mode": "orbit",
+        "fixedPoint": [
+          0.8809747998424423,
+          0.8809747998424428
+        ]
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "label": {
+        "text": "webhook (msg recebida)",
+        "fontSize": 16
+      },
+      "index": "b1m",
+      "moveMidPointsWithElement": false
+    },
+    {
+      "type": "arrow",
+      "id": "a7",
+      "x": 71.47400398671098,
+      "y": 682.5714285714286,
+      "width": 0.8014759689924063,
+      "height": 358,
+      "angle": 0,
+      "strokeColor": "#f59e0b",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 106,
+      "version": 189,
+      "versionNonce": 799280534,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1777119217318,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.8014759689924063,
+          -358
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "label": {
+        "text": "HTTP :5678",
+        "fontSize": 16
+      },
+      "index": "b1n",
+      "moveMidPointsWithElement": false
+    },
+    {
+      "id": "A6e57GyEmeqtuvNTyI9Y2",
+      "type": "text",
+      "x": 218.7695380875788,
+      "y": 579.5,
+      "width": 9.39599609375,
+      "height": 45,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 2,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "b1nV",
+      "roundness": null,
+      "seed": 166969430,
+      "version": 3,
+      "versionNonce": 295881366,
+      "isDeleted": true,
+      "boundElements": null,
+      "updated": 1777119208935,
+      "link": null,
+      "locked": false,
+      "text": "",
+      "fontSize": 36,
+      "fontFamily": 6,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "a7",
+      "originalText": "",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "x": 101.66666666666674,
+      "y": 1130,
+      "width": 1100,
+      "height": 36,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 200,
+      "version": 5,
+      "versionNonce": 201249482,
+      "isDeleted": true,
+      "boundElements": [],
+      "updated": 1777119187795,
+      "link": null,
+      "locked": false,
+      "text": "Workshop · n8n: o backend que você não deve ignorar",
+      "fontSize": 26,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "Workshop · n8n: o backend que você não deve ignorar",
+      "lineHeight": 1.25,
+      "index": "b1o",
+      "autoResize": true
+    }
+  ],
+  "appState": {
+    "gridSize": 20,
+    "gridStep": 5,
+    "gridModeEnabled": false,
+    "viewBackgroundColor": "#ffffff",
+    "lockedMultiSelections": {}
+  },
+  "files": {}
+}

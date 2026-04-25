@@ -52,7 +52,7 @@ services:
     <<: *n8n-common
     container_name: workshop-n8n-worker
     restart: unless-stopped
-    command: worker
+    command: worker --concurrency=10
     depends_on:
       n8n:
         condition: service_started
@@ -71,6 +71,17 @@ services:
       postgres:
         condition: service_healthy
       redis:
+        condition: service_healthy
+
+  # ─── Adminer (UI para o PostgreSQL) ──────────────────────────────────────────
+  adminer:
+    image: adminer:4
+    container_name: workshop-adminer
+    restart: unless-stopped
+    ports:
+      - "8888:8080"
+    depends_on:
+      postgres:
         condition: service_healthy
 
 volumes:

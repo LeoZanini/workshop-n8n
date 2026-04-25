@@ -3,47 +3,59 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## 🌐 Aula 02 — HTTP Request\n\nNesta aula você vai aprender a chamar APIs externas.\n\nVamos consumir a API pública **JSONPlaceholder** (sem autenticação) para simular uma integração real.\n\n**Conceitos desta aula:**\n- Nó HTTP Request\n- Métodos GET / POST\n- Como inspecionar a resposta\n- Como usar dados da resposta nos próximos nós\n\n---\n\n➡️ Clique em **\"Test workflow\"** para executar.",
+        "content": "## HTTP Request\n\nAqui aprendemos a chamar APIs externas.\n\nVamos consumir a API pública **JSONPlaceholder** (sem autenticação) para simular uma integração real.\n\n**Conceitos desta aula:**\n- Nó HTTP Request\n- Métodos GET / POST\n- Como inspecionar a resposta\n- Como usar dados da resposta nos próximos nós\n\n---\n\n➡️ Clique em **\"Test workflow\"** para executar.",
         "height": 300,
-        "width": 420,
+        "width": 532,
         "color": 4
       },
-      "id": "b2c3d4e5-0002-0002-0002-000000000001",
+      "id": "c4225795-3f3d-45da-9407-89726d13fe80",
       "name": "📌 Sobre esta aula",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
-      "position": [0, 0]
+      "position": [
+        704,
+        -16
+      ]
     },
     {
       "parameters": {},
-      "id": "b2c3d4e5-0002-0002-0002-000000000002",
+      "id": "cae1c72d-ee67-441e-9848-39a3fd7c1ede",
       "name": "Manual Trigger",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
-      "position": [500, 300]
+      "position": [
+        720,
+        320
+      ]
     },
     {
       "parameters": {
         "url": "https://jsonplaceholder.typicode.com/posts/1",
         "options": {}
       },
-      "id": "b2c3d4e5-0002-0002-0002-000000000003",
+      "id": "670fd0a9-59c2-4498-9552-f8493293d4b3",
       "name": "Buscar Post",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [720, 300]
+      "position": [
+        928,
+        320
+      ]
     },
     {
       "parameters": {
         "content": "**HTTP Request — GET**\n\nBusca o post de ID 1 na API pública JSONPlaceholder.\n\nA resposta vem como JSON e vira automaticamente os campos do item no n8n.\n\n🔍 Clique no nó após executar para ver o output.",
-        "height": 160,
+        "height": 192,
         "width": 280
       },
-      "id": "b2c3d4e5-0002-0002-0002-000000000004",
+      "id": "bb6ee3af-1d76-43bc-ac9b-8e549a542ad9",
       "name": "Sticky Note 1",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
-      "position": [680, 120]
+      "position": [
+        704,
+        496
+      ]
     },
     {
       "parameters": {
@@ -71,25 +83,32 @@
         },
         "options": {}
       },
-      "id": "b2c3d4e5-0002-0002-0002-000000000005",
+      "id": "7d7093ef-d7b4-4d22-bc6c-484cd1495567",
       "name": "Mapear Campos",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
-      "position": [940, 300]
+      "position": [
+        1120,
+        320
+      ]
     },
     {
       "parameters": {
         "content": "**Mapeando a resposta**\n\nUsando `$json.campo` para pegar campos da resposta e renomeá-los.\n\nAqui extraímos só o que interessa da API e descartamos o resto.",
-        "height": 140,
+        "height": 188,
         "width": 260
       },
-      "id": "b2c3d4e5-0002-0002-0002-000000000006",
+      "id": "b5a82f08-191a-4873-81d8-46e97e0778c9",
       "name": "Sticky Note 2",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
-      "position": [900, 120]
+      "position": [
+        992,
+        496
+      ]
     }
   ],
+  "pinData": {},
   "connections": {
     "Manual Trigger": {
       "main": [
@@ -116,13 +135,26 @@
   },
   "active": false,
   "settings": {
-    "executionOrder": "v1"
+    "executionOrder": "v1",
+    "binaryMode": "separate"
   },
+  "versionId": "818dcd39-1889-4c11-bba1-b7354114e53d",
   "meta": {
-    "instanceId": "workshop-n8n-boilerplate"
+    "instanceId": "08e2d0dfd8aa9418ad89d1d8d6753f5fa53ec76960c346b620073cab6e548c07"
   },
+  "id": "Eln5Db8KmmtQeKgX",
   "tags": [
-    { "name": "workshop" },
-    { "name": "aula-02" }
+    {
+      "name": "workshop",
+      "id": "din85kJLFM5M6u56",
+      "updatedAt": "2026-04-25T10:12:54.247Z",
+      "createdAt": "2026-04-25T10:12:54.247Z"
+    },
+    {
+      "name": "aula-02",
+      "id": "Y3dtjdHAC0qBf0um",
+      "updatedAt": "2026-04-25T10:16:19.673Z",
+      "createdAt": "2026-04-25T10:16:19.673Z"
+    }
   ]
 }
