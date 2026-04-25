@@ -1,13 +1,14 @@
-# Workshop n8n
+# n8n: o backend que você não deve ignorar
 
-Ambiente local do n8n para o workshop. Basta ter o Docker instalado e seguir os passos abaixo.
+Ambiente completo do workshop com n8n em queue mode, PostgreSQL, Redis e Evolution API — tudo em um único `docker compose up`.
 
 ```bash
 git clone https://github.com/LeoZanini/workshop-n8n.git
 cd workshop-n8n
 cp .env.example .env
 docker compose up -d
-# Acesse http://localhost:5678
+# n8n:          http://localhost:5678
+# Evolution API: http://localhost:8080
 ```
 
 ---
@@ -35,13 +36,21 @@ cp .env.example .env
 
 > O `.env.example` já tem todos os valores preenchidos para o workshop. Após copiar, não é necessário alterar nada.
 
-### 3. Suba o container
+### 3. Suba os containers
 
 ```bash
 docker compose up -d
 ```
 
-O Docker vai baixar a imagem do n8n na primeira execução (pode demorar alguns minutos dependendo da conexão).
+Na primeira execução o Docker vai baixar todas as imagens (pode demorar alguns minutos). São 5 serviços no total:
+
+| Serviço | URL | Descrição |
+|---|---|---|
+| `n8n` | http://localhost:5678 | Editor de workflows |
+| `n8n-worker` | — | Processa execuções da fila (sem UI) |
+| `evolution-api` | http://localhost:8080 | API WhatsApp |
+| `postgres` | porta `5432` | Banco de dados |
+| `redis` | porta `6379` | Fila e cache |
 
 ### 4. Acesse o n8n
 
@@ -79,9 +88,45 @@ docker compose down -v
 
 ---
 
-## Versão do n8n
+## Versões fixadas
 
-Este workshop usa a versão **2.17.7** (stable). Isso garante que todos tenham o mesmo ambiente durante as aulas.
+| Serviço | Versão |
+|---|---|
+| n8n | 2.17.7 |
+| Evolution API | v2.2.3 |
+| PostgreSQL | 16 |
+| Redis | 7 |
+
+Versões fixadas garantem que todos os alunos rodem o mesmo ambiente.
+
+---
+
+## Queue mode
+
+O n8n está configurado com `EXECUTIONS_MODE=queue`. Isso significa:
+
+- O container `n8n` só serve a UI e a API
+- O container `n8n-worker` é quem realmente executa os workflows
+- A comunicação entre eles passa pelo Redis (Bull queue)
+
+Essa é a arquitetura de produção do n8n — horizontal scalable, com múltiplos workers.
+
+Para ver os logs do worker:
+```bash
+docker compose logs -f n8n-worker
+```
+
+---
+
+## Evolution API
+
+A Evolution API expõe uma interface HTTP para enviar e receber mensagens do WhatsApp.
+
+- **URL:** http://localhost:8080
+- **API Key:** `workshop-evolution-key` (definida no `.env`)
+- **Docs interativas:** http://localhost:8080/docs
+
+Você vai precisar de um número de WhatsApp para parear (pode ser um número secundário ou chip de teste).
 
 ---
 
