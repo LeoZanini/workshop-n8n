@@ -10,3 +10,7 @@ Alterar número de workers N8N N=3
 Alterar Concorência dos workers:
     command: worker --concurrency=20
     docker compose up -d --scale n8n-worker=3
+
+Configurando a CRED EVO no n8n:
+    http://evolution-api:8080
+    AUTHENTICATION_API_KEY=workshop-evolution-key

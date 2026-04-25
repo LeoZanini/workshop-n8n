@@ -1,0 +1,604 @@
+{
+  "name": "Aula 04 - OTP via WhatsApp",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Aula 04 — OTP via WhatsApp\n\nFluxo de autenticação por código OTP enviado via **WhatsApp** (Evolution API).\n\n### Dois webhooks independentes:\n| Endpoint | Função |\n|---|---|\n| `POST /webhook/otp-solicitar` | Gera e envia o código |\n| `POST /webhook/otp-verificar` | Valida o código digitado |\n\n### Pré-requisitos\n1. Evolution API rodando com uma instância conectada\n2. Credencial **Evolution API (Workshop)** configurada no n8n\n3. `instanceName` batendo com a sua instância\n4. Workflow **Active**\n\n### Para testar\nAbra http://localhost:3000 e siga o fluxo.",
+        "height": 300,
+        "width": 520,
+        "color": 5
+      },
+      "id": "92ca91e0-c86b-45b3-959e-fc073d26afa0",
+      "name": "📌 Sobre esta aula",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1088,
+        -384
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 1️⃣  POST /otp-solicitar\n\n**Recebe:** `{ \"phone\": \"+5511999999999\" }`\n\n`responseMode: responseNode` → o n8n só responde quando o nó **Respond** for executado. Isso permite que o fluxo verifique o número e envie o código antes de responder ao cliente.",
+        "height": 240,
+        "width": 340,
+        "color": 3
+      },
+      "id": "bac93c6f-d9f4-415a-9603-23b87f55064f",
+      "name": "📌 Webhook Solicitar",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        208,
+        -32
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 2️⃣  Gera Token OTP\n\n**Code node** — extrai o telefone do body e gera o código de 6 dígitos.\n\n```js\nconst phone = $json.body.phone;\nconst code = String(Math.floor(100000 + Math.random() * 900000));\nreturn [{ json: { phone, code } }];\n```\n\nPassa `{ phone, code }` adiante para todos os nós seguintes.",
+        "height": 248,
+        "width": 340,
+        "color": 4
+      },
+      "id": "53d0ecb3-81f1-4f9a-8a14-8067ae8c49c6",
+      "name": "📌 Gera Token",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        560,
+        -32
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 3️⃣  Verificar WhatsApp\n\n**Evolution API** — verifica se o número tem WhatsApp.\n\nResposta de sucesso:\n```json\n{ \"data\": [{ \"exists\": true, \"jid\": \"5511...@s.whatsapp.net\" }] }\n```\n\n⚠️ `instanceName` deve ser o nome da sua instância na Evolution API.\n\n`onError: continueErrorOutput` → erro técnico vai para output 2 (error handlers).",
+        "height": 252,
+        "width": 660,
+        "color": 6
+      },
+      "id": "c650a8e7-f908-4257-89c1-5da2d0314ba4",
+      "name": "📌 Verificar WhatsApp",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        912,
+        -32
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 4️⃣  IF — Número existe no WhatsApp?\n\n`$json.data[0].exists === true`\n\n- **TRUE** → armazena OTP e envia mensagem\n- **FALSE** → responde 400 ao cliente (número sem WhatsApp)\n\nNão é um erro técnico — é um caso de negócio esperado.",
+        "height": 260,
+        "width": 340,
+        "color": 7
+      },
+      "id": "7b4baf7c-1e23-42fb-904c-b89ada2588da",
+      "name": "📌 IF Existe",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1584,
+        -32
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 5️⃣  Armazena OTP\n\n**Code node** — salva o código no **Static Data** do workflow.\n\nO Static Data é um JSON persistido no Postgres junto ao workflow — funciona como um `localStorage` compartilhado entre todas as execuções.\n\n```js\nstore['otp_' + phone] = { code, expiresAt };\n```\n\nChave `otp_{telefone}` → um código por número. Uso único: deletado após verificação.",
+        "height": 258,
+        "width": 452,
+        "color": 4
+      },
+      "id": "e02e8e88-8c29-4d60-b79e-071d4bb94f97",
+      "name": "📌 Armazena OTP",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1936,
+        -32
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 6️⃣  Envia OTP por WhatsApp\n\n**Evolution API** — envia a mensagem de texto.\n\n`remoteJid`: JID retornado pelo nó de verificação (`data[0].jid`)\n`messageText`: texto com o código OTP\n\n`onError: continueErrorOutput` → se o envio falhar (ex: número bloqueou mensagens), vai para os error handlers.",
+        "height": 216,
+        "width": 340,
+        "color": 6
+      },
+      "id": "459db898-151e-4906-aca2-3f79804309db",
+      "name": "📌 Envia OTP",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2400,
+        -32
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### ⚠️  Error Handlers\n\nAtivados quando `onError: continueErrorOutput` captura um erro técnico nos nós da Evolution API.\n\n**Registra erro**: persiste em `Static Data` (`data.lastError`) para debugging.\n**Notifica Telegram**: avisa o time que aquele usuário teve um erro.\n\n**Configure:**\n- Crie a credencial `Telegram (Workshop)` no n8n\n- Troque `TELEGRAM_CHAT_ID` pelo ID real do seu grupo",
+        "height": 200,
+        "width": 796,
+        "color": 2
+      },
+      "id": "e8f39456-e7cf-4b39-8582-2274b8d7bd4f",
+      "name": "📌 Error Handlers",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1520,
+        784
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 7️⃣  POST /otp-verificar\n\n**Recebe:** `{ \"phone\": \"...\", \"code\": \"483921\" }`\n\nFluxo simples — lê o Static Data e compara.\n\nCasos cobertos:\n- Campo ausente → erro 400\n- Entrada não encontrada → \"solicite um novo\"\n- Expirado (Date.now > expiresAt) → deleta + erro\n- Incorreto → erro\n- Correto → **deleta** (uso único) + responde `ok: true`",
+        "height": 290,
+        "width": 500,
+        "color": 3
+      },
+      "id": "ade3fa8b-2502-47e2-a4ba-0a93f27265ae",
+      "name": "📌 Verificar Flow",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        272,
+        736
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "otp-solicitar",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "ce5d43b3-7faa-4451-b446-a5165f70094c",
+      "name": "POST /otp-solicitar",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        320,
+        416
+      ],
+      "webhookId": "aula04-otp-solicitar"
+    },
+    {
+      "parameters": {
+        "jsCode": "let raw = $input.first().json.body?.phone ?? null;\nif (!raw) throw new Error('Campo \"phone\" é obrigatório');\n\n// Remove tudo que não for dígito\nlet phone = raw.replace(/\\D/g, '');\n\n// Adiciona DDI 55 (Brasil) se não tiver (10 ou 11 dígitos = sem DDI)\nif (phone.length === 10 || phone.length === 11) {\n  phone = '55' + phone;\n}\n\nif (phone.length < 12 || phone.length > 13) {\n  throw new Error('Número inválido. Use: (11) 99999-9999');\n}\n\nconst code = String(Math.floor(100000 + Math.random() * 900000));\nreturn [{ json: { phone, code } }];"
+      },
+      "id": "3e5503a5-1b2d-44ff-8cb6-e4a6efa113b6",
+      "name": "Gera Token OTP",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        528,
+        416
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "chat-api",
+        "instanceName": "assasa",
+        "numbers": "={{ $json.phone }}"
+      },
+      "id": "02943030-0170-4c94-bc7a-f7d8b098ef7c",
+      "name": "Verificar WhatsApp",
+      "type": "n8n-nodes-evolution-api.evolutionApi",
+      "typeVersion": 1,
+      "position": [
+        736,
+        416
+      ],
+      "credentials": {
+        "evolutionApi": {
+          "id": "NICarx51xdTR7syH",
+          "name": "Evolution account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-exists",
+              "leftValue": "={{ $json.data[0].exists }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "f872a798-5ba2-42c4-a1f5-88f5108a534a",
+      "name": "Número existe no WhatsApp?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1008,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const store = $getWorkflowStaticData('global');\n\nconst phone = $('Gera Token OTP').item.json.phone;\nconst code = $('Gera Token OTP').item.json.code;\nconst jid = $json.data[0].jid;\nconst expiresAt = Date.now() + 5 * 60 * 1000;\n\nstore['otp_' + phone] = { code, expiresAt };\n\nreturn [{ json: { phone, code, jid } }];"
+      },
+      "id": "72332f27-e877-4358-aed6-088dec5210ae",
+      "name": "Armazena OTP",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1280,
+        288
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "messages-api",
+        "instanceName": "assasa",
+        "remoteJid": "={{ $json.jid }}",
+        "messageText": "=🔐 Seu código de verificação:\n\n*{{ $json.code }}*\n\nVálido por 5 minutos. Não compartilhe com ninguém.",
+        "options_message": {}
+      },
+      "id": "931c4493-41fa-4b8b-bfb4-5d5183d7243e",
+      "name": "Envia OTP por WhatsApp",
+      "type": "n8n-nodes-evolution-api.evolutionApi",
+      "typeVersion": 1,
+      "position": [
+        1520,
+        288
+      ],
+      "credentials": {
+        "evolutionApi": {
+          "id": "NICarx51xdTR7syH",
+          "name": "Evolution account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{ \"ok\": true, \"message\": \"Código enviado para seu WhatsApp! Verifique suas mensagens.\" }",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "95298b53-b090-4d63-ac80-489eabbc308f",
+      "name": "Responde OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1792,
+        272
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{ \"ok\": false, \"error\": \"Número não encontrado no WhatsApp. Verifique o número e tente novamente.\" }",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "8c8ff86a-3eed-471a-b99a-c385bec7695d",
+      "name": "Responde número não encontrado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1280,
+        528
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "TELEGRAM_CHAT_ID",
+        "text": "={{\n`🚨 ERRO OTP — Verificação WhatsApp\n\nWorkflow: ${$workflow.name}\nTimestamp: ${$now}\nNode: ${$json.n8nDetails.nodeName}\n\nerrorMessage: ${$json.errorMessage}\n\nerrorDescription: ${$json.errorDescription}\n\nstackTrace: ${$json.n8nDetails.stackTrace}`\n}}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "id": "b439c61d-31bf-41d4-8fd6-f886c1b18b19",
+      "name": "Notifica Telegram (verificação)",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1248,
+        848
+      ],
+      "webhookId": "8c518124-4810-4cdb-8006-ab831d9ca2b7",
+      "credentials": {
+        "telegramApi": {
+          "id": "4ZT0llnoMnzuWGbx",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "TELEGRAM_CHAT_ID",
+        "text": "={{\n`🚨 ERRO OTP — Envio WhatsApp\n\nWorkflow: ${$workflow.name}\nTimestamp: ${$now}\nNode: ${$json.n8nDetails.nodeName}\n\nerrorMessage: ${$json.errorMessage}\n\nerrorDescription: ${$json.errorDescription}\n\nstackTrace: ${$json.n8nDetails.stackTrace}`\n}}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "id": "97206b01-e93c-422a-8200-ca5ddb202124",
+      "name": "Notifica Telegram (envio)",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1968,
+        576
+      ],
+      "webhookId": "4424605b-fc5a-408f-bb47-ae2e62b8e021",
+      "credentials": {
+        "telegramApi": {
+          "id": "4ZT0llnoMnzuWGbx",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "otp-verificar",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "eb350adb-08ba-4096-9780-a143e2155b2c",
+      "name": "POST /otp-verificar",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        320,
+        1104
+      ],
+      "webhookId": "aula04-otp-verificar"
+    },
+    {
+      "parameters": {
+        "jsCode": "const store = $getWorkflowStaticData('global');\n\nconst phone = ($json.body && $json.body.phone) ? $json.body.phone : $json.phone;\nconst code = String(($json.body && $json.body.code) ? $json.body.code : $json.code);\n\nif (!phone || !code) {\n  return [{ json: { ok: false, error: 'Campos \"phone\" e \"code\" são obrigatórios' } }];\n}\n\nconst entry = store['otp_' + phone];\n\nif (!entry) {\n  return [{ json: { ok: false, error: 'Código não encontrado. Solicite um novo.' } }];\n}\n\nif (Date.now() > entry.expiresAt) {\n  delete store['otp_' + phone];\n  return [{ json: { ok: false, error: 'Código expirado. Solicite um novo.' } }];\n}\n\nif (entry.code !== code) {\n  return [{ json: { ok: false, error: 'Código incorreto. Tente novamente.' } }];\n}\n\ndelete store['otp_' + phone];\nreturn [{ json: { ok: true, phone, message: 'Autenticado com sucesso! 🎉' } }];"
+      },
+      "id": "32400fb8-9b44-4559-96f0-7f621f5391b4",
+      "name": "Verifica Código OTP",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        560,
+        1104
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "7d3e891f-5fef-4467-9efb-0e72ecc34d7a",
+      "name": "Responde resultado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        800,
+        1104
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const data = $getWorkflowStaticData('global');\n\ndata.lastError = {\n  workflow: $workflow.name,\n  workflowId: $workflow.id,\n  node: $json.n8nDetails.nodeName,\n  message: $json.errorMessage,\n  time: $json.n8nDetails.time\n};\n\nreturn { error: true };"
+      },
+      "id": "28673699-029f-4ad3-8b3d-c25ec8767362",
+      "name": "Registra erro (envio)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1744,
+        496
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const data = $getWorkflowStaticData('global');\n\ndata.lastError = {\n  workflow: $workflow.name,\n  workflowId: $workflow.id,\n  node: $json.n8nDetails.nodeName,\n  message: $json.errorMessage,\n  time: $json.n8nDetails.time\n};\n\nreturn { error: true };"
+      },
+      "id": "c7c7ef7a-ae54-423e-b8e7-8679f740476f",
+      "name": "Registra erro (verificação)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        656
+      ]
+    }
+  ],
+  "pinData": {
+    "POST /otp-solicitar": [
+      {
+        "json": {
+          "headers": {
+            "host": "localhost:5678",
+            "connection": "keep-alive",
+            "content-length": "23",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+            "sec-ch-ua": "\"Google Chrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+            "content-type": "application/json",
+            "sec-ch-ua-mobile": "?0",
+            "accept": "*/*",
+            "origin": "http://localhost:3000",
+            "sec-fetch-site": "same-site",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-dest": "empty",
+            "referer": "http://localhost:3000/",
+            "accept-encoding": "gzip, deflate, br, zstd",
+            "accept-language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "phone": "554699199131"
+          },
+          "webhookUrl": "http://localhost:5678/webhook-test/otp-solicitar",
+          "executionMode": "test"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "POST /otp-solicitar": {
+      "main": [
+        [
+          {
+            "node": "Gera Token OTP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gera Token OTP": {
+      "main": [
+        [
+          {
+            "node": "Verificar WhatsApp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verificar WhatsApp": {
+      "main": [
+        [
+          {
+            "node": "Número existe no WhatsApp?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registra erro (verificação)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Número existe no WhatsApp?": {
+      "main": [
+        [
+          {
+            "node": "Armazena OTP",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responde número não encontrado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Armazena OTP": {
+      "main": [
+        [
+          {
+            "node": "Envia OTP por WhatsApp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Envia OTP por WhatsApp": {
+      "main": [
+        [
+          {
+            "node": "Responde OK",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registra erro (envio)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "POST /otp-verificar": {
+      "main": [
+        [
+          {
+            "node": "Verifica Código OTP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verifica Código OTP": {
+      "main": [
+        [
+          {
+            "node": "Responde resultado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registra erro (verificação)": {
+      "main": [
+        [
+          {
+            "node": "Notifica Telegram (verificação)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registra erro (envio)": {
+      "main": [
+        [
+          {
+            "node": "Notifica Telegram (envio)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "37cefc20-32da-4557-8544-113ca3da58ab",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "08e2d0dfd8aa9418ad89d1d8d6753f5fa53ec76960c346b620073cab6e548c07"
+  },
+  "id": "uF3tE2zuWHo9gNSt",
+  "tags": []
+}

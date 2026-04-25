@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Workshop n8n — OTP Demo</title>
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #0d0d1a;
+            color: #e2e8f0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .badge {
+            background: #1e1e3f;
+            border: 1px solid #4c4ced;
+            color: #a5b4fc;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: #13131f;
+            border: 1px solid #2a2a45;
+            border-radius: 20px;
+            padding: 44px 40px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 32px 64px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.03);
+        }
+
+        .step {
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        h1 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #f1f5f9;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 28px;
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #64748b;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        input[type="tel"] {
+            width: 100%;
+            background: #1e1e35;
+            border: 1px solid #3a3a5c;
+            border-radius: 10px;
+            color: #f1f5f9;
+            font-size: 16px;
+            padding: 13px 16px;
+            outline: none;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        input[type="tel"]:focus {
+            border-color: #7c3aed;
+            background: #1c1c38;
+        }
+
+        .btn {
+            width: 100%;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 14px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s, opacity 0.2s;
+            margin-top: 20px;
+        }
+
+        .btn-primary {
+            background: #7c3aed;
+            color: #fff;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: #6d28d9;
+        }
+
+        .btn-primary:active:not(:disabled) {
+            transform: scale(0.99);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        /* OTP boxes */
+        .otp-row {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .otp-digit {
+            width: 56px;
+            height: 64px;
+            text-align: center;
+            font-size: 26px;
+            font-weight: 700;
+            background: #1e1e35;
+            border: 2px solid #3a3a5c;
+            border-radius: 12px;
+            color: #f1f5f9;
+            outline: none;
+            transition: border-color 0.15s, background 0.15s;
+            padding: 0;
+        }
+
+        .otp-digit:focus {
+            border-color: #7c3aed;
+            background: #251e42;
+        }
+
+        .otp-digit.filled {
+            border-color: #5b21b6;
+        }
+
+        .timer {
+            text-align: center;
+            font-size: 12px;
+            color: #475569;
+            margin-top: 14px;
+        }
+
+        .timer span {
+            color: #a78bfa;
+            font-weight: 700;
+        }
+
+        /* Mensagens */
+        .msg {
+            border-radius: 9px;
+            font-size: 13px;
+            padding: 12px 14px;
+            margin-top: 16px;
+            line-height: 1.5;
+            display: none;
+        }
+
+        .msg-error {
+            background: #2d1a1a;
+            border: 1px solid #7f1d1d;
+            color: #fca5a5;
+        }
+
+        .msg-demo {
+            background: #0f2a18;
+            border: 1px solid #166534;
+            color: #86efac;
+        }
+
+        .msg-demo strong {
+            font-size: 28px;
+            letter-spacing: 6px;
+            color: #4ade80;
+            display: block;
+            margin-top: 4px;
+        }
+
+        /* Sucesso */
+        .success-icon {
+            width: 68px;
+            height: 68px;
+            background: #052e16;
+            border: 2px solid #16a34a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin: 0 auto 24px;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 14px;
+            color: #6d28d9;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .back-link:hover {
+            color: #a78bfa;
+        }
+
+        .powered {
+            margin-top: 24px;
+            font-size: 11px;
+            color: #1e293b;
+            letter-spacing: 0.5px;
+        }
+
+        /* Toggle modo teste/prod */
+        .mode-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            background: #0d0d1a;
+            border: 1px solid #2a2a45;
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .mode-toggle .dot {
+            width: 32px;
+            height: 18px;
+            background: #1e1e35;
+            border: 1px solid #3a3a5c;
+            border-radius: 999px;
+            position: relative;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .mode-toggle .dot::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #475569;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .mode-toggle.test .dot {
+            background: #1a1a2e;
+            border-color: #f59e0b;
+        }
+
+        .mode-toggle.test .dot::after {
+            transform: translateX(14px);
+            background: #f59e0b;
+        }
+
+        .mode-toggle .label-prod {
+            color: #64748b;
+        }
+
+        .mode-toggle .label-test {
+            color: #64748b;
+        }
+
+        .mode-toggle.test .label-test {
+            color: #f59e0b;
+        }
+
+        .mode-toggle:not(.test) .label-prod {
+            color: #22c55e;
+        }
+
+        .mode-url {
+            font-size: 10px;
+            color: #334155;
+            margin-bottom: 16px;
+            letter-spacing: 0.3px;
+            text-align: center;
+        }
+
+        .mode-url.test {
+            color: #78350f;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="badge">⚡ Workshop n8n — Aula 04</div>
+
+    <div class="mode-toggle" id="modeToggle" onclick="toggleMode()">
+        <span class="label-prod">Prod</span>
+        <div class="dot"></div>
+        <span class="label-test">Teste</span>
+    </div>
+    <div class="mode-url" id="modeUrl">via nginx → /api/otp/*</div>
+
+    <div class="card">
+
+        <!-- ── Step 1: Telefone ── -->
+        <div class="step active" id="step1">
+            <h1>Verificação de identidade</h1>
+            <p class="subtitle">Informe seu telefone para receber um código de 6 dígitos.</p>
+
+            <label for="phone">Telefone</label>
+            <input type="tel" id="phone" placeholder="(11) 99999-9999" autocomplete="off" />
+
+            <div class="msg msg-error" id="error1"></div>
+
+            <button class="btn btn-primary" id="btn-req" onclick="requestOTP()">Enviar Código</button>
+        </div>
+
+        <!-- ── Step 2: OTP ── -->
+        <div class="step" id="step2">
+            <h1>Digite o código</h1>
+            <p class="subtitle">Código enviado via <strong style="color:#25d366">WhatsApp</strong> para <strong
+                    id="phone-display" style="color:#a78bfa"></strong>. Válido por 5 minutos.</p>
+
+            <div class="otp-row">
+                <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" />
+                <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" />
+                <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" />
+                <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" />
+                <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" />
+                <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" />
+            </div>
+
+            <div class="timer">Expira em <span id="timer">5:00</span></div>
+
+            <div class="msg msg-error" id="error2"></div>
+
+            <button class="btn btn-primary" id="btn-ver" onclick="verifyOTP()" disabled>Verificar</button>
+            <a class="back-link" onclick="goBack()">← Usar outro telefone</a>
+        </div>
+
+        <!-- ── Step 3: Sucesso ── -->
+        <div class="step" id="step3">
+            <div class="success-icon">✅</div>
+            <h1 class="text-center">Autenticado!</h1>
+            <p class="subtitle text-center" style="margin-top:8px">Identidade verificada com sucesso via n8n + workflow
+                estático.</p>
+            <button class="btn btn-primary" onclick="restart()">Testar Novamente</button>
+        </div>
+
+    </div>
+
+    <div class="powered">Powered by n8n · nginx · Docker</div>
+
+    <script>
+        let currentPhone = '';
+        let timerInterval = null;
+
+        // ─── Modo teste / prod ───────────────────────────────────────────────────
+        const URLS = {
+            prod: {
+                solicitar: '/api/otp/solicitar',
+                verificar: '/api/otp/verificar'
+            },
+            test: {
+                solicitar: 'http://localhost:5678/webhook-test/otp-solicitar',
+                verificar: 'http://localhost:5678/webhook-test/otp-verificar'
+            }
+        };
+
+        let mode = 'prod';
+
+        function toggleMode() {
+            mode = mode === 'prod' ? 'test' : 'prod';
+            const toggle = document.getElementById('modeToggle');
+            const urlLabel = document.getElementById('modeUrl');
+            if (mode === 'test') {
+                toggle.classList.add('test');
+                urlLabel.className = 'mode-url test';
+                urlLabel.textContent = 'direto → localhost:5678/webhook-test/*';
+            } else {
+                toggle.classList.remove('test');
+                urlLabel.className = 'mode-url';
+                urlLabel.textContent = 'via nginx → /api/otp/*';
+            }
+        }
+
+        function getUrls() { return URLS[mode]; }
+
+        // ─── OTP digit inputs ───────────────────────────────────────────────────
+        const digits = document.querySelectorAll('.otp-digit');
+
+        digits.forEach((input, i) => {
+            input.addEventListener('input', e => {
+                const v = e.target.value.replace(/\D/g, '');
+                e.target.value = v;
+                e.target.classList.toggle('filled', !!v);
+                if (v && i < 5) digits[i + 1].focus();
+                syncVerifyBtn();
+            });
+
+            input.addEventListener('keydown', e => {
+                if (e.key === 'Backspace' && !e.target.value && i > 0) {
+                    digits[i - 1].value = '';
+                    digits[i - 1].classList.remove('filled');
+                    digits[i - 1].focus();
+                    syncVerifyBtn();
+                }
+            });
+
+            input.addEventListener('paste', e => {
+                const text = (e.clipboardData || window.clipboardData)
+                    .getData('text').replace(/\D/g, '').slice(0, 6);
+                if (text.length === 6) {
+                    digits.forEach((d, j) => {
+                        d.value = text[j] || '';
+                        d.classList.toggle('filled', !!text[j]);
+                    });
+                    syncVerifyBtn();
+                    e.preventDefault();
+                }
+            });
+        });
+
+        function syncVerifyBtn() {
+            document.getElementById('btn-ver').disabled =
+                ![...digits].every(d => d.value.length === 1);
+        }
+
+        // ─── Navegação ───────────────────────────────────────────────────────────
+        function showStep(n) {
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.getElementById('step' + n).classList.add('active');
+        }
+
+        function showError(id, msg) {
+            const el = document.getElementById(id);
+            el.textContent = msg;
+            el.style.display = 'block';
+        }
+
+        function hideError(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        // ─── Step 1: Solicitar OTP ───────────────────────────────────────────────
+        async function requestOTP() {
+            const phone = document.getElementById('phone').value.trim();
+            if (!phone) return showError('error1', 'Digite um telefone.');
+            hideError('error1');
+
+            const btn = document.getElementById('btn-req');
+            btn.disabled = true;
+            btn.textContent = 'Enviando…';
+
+            try {
+                const res = await fetch(getUrls().solicitar, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ phone })
+                });
+                const data = await res.json();
+
+                if (!data.ok) {
+                    showError('error1', data.error || 'Erro ao gerar código.');
+                    btn.disabled = false;
+                    btn.textContent = 'Enviar Código';
+                    return;
+                }
+
+                currentPhone = phone;
+                goToStep2();
+
+            } catch {
+                showError('error1', 'Erro de conexão. O workflow está ativo?');
+                btn.disabled = false;
+                btn.textContent = 'Enviar Código';
+            }
+        }
+
+        function goToStep2() {
+            document.getElementById('phone-display').textContent = currentPhone;
+            showStep(2);
+            digits[0].focus();
+            startTimer(300);
+        }
+
+        function startTimer(seconds) {
+            clearInterval(timerInterval);
+            const el = document.getElementById('timer');
+            const update = () => {
+                const m = Math.floor(seconds / 60);
+                const s = String(seconds % 60).padStart(2, '0');
+                el.textContent = m + ':' + s;
+                if (seconds-- <= 0) {
+                    clearInterval(timerInterval);
+                    el.textContent = '0:00';
+                    showError('error2', 'Código expirado. Volte e solicite um novo.');
+                    document.getElementById('btn-ver').disabled = true;
+                }
+            };
+            update();
+            timerInterval = setInterval(update, 1000);
+        }
+
+        // ─── Step 2: Verificar OTP ───────────────────────────────────────────────
+        async function verifyOTP() {
+            const code = [...digits].map(d => d.value).join('');
+            hideError('error2');
+
+            const btn = document.getElementById('btn-ver');
+            btn.disabled = true;
+            btn.textContent = 'Verificando…';
+
+            try {
+                const res = await fetch(getUrls().verificar, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ phone: currentPhone, code })
+                });
+                const data = await res.json();
+
+                if (data.ok) {
+                    clearInterval(timerInterval);
+                    showStep(3);
+                } else {
+                    showError('error2', data.error || 'Código inválido.');
+                    btn.disabled = false;
+                    btn.textContent = 'Verificar';
+                }
+            } catch {
+                showError('error2', 'Erro de conexão.');
+                btn.disabled = false;
+                btn.textContent = 'Verificar';
+            }
+        }
+
+        // ─── Reiniciar ───────────────────────────────────────────────────────────
+        function goBack() {
+            clearInterval(timerInterval);
+            digits.forEach(d => { d.value = ''; d.classList.remove('filled'); });
+            const btn = document.getElementById('btn-req');
+            btn.textContent = 'Enviar Código';
+            btn.disabled = false;
+            btn.onclick = requestOTP;
+            hideError('error1');
+            showStep(1);
+        }
+
+        function restart() { goBack(); }
+    </script>
+
+</body>
+
+</html>
