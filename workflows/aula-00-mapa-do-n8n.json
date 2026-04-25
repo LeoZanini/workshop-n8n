@@ -1,0 +1,756 @@
+{
+  "name": "aula-00-mapa-do-n8n",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "# 🗺️  Aula 00 — Mapa completo do n8n\n\nCatálogo visual de todos os nós, dicas de uso, sintaxe e referências.\n**Nenhum nó precisa de credencial ou conexão** — use como referência durante o workshop.",
+        "height": 148,
+        "width": 1960,
+        "color": 5
+      },
+      "id": "51499f5c-74e6-487a-9d8d-2f2c8aee9fcf",
+      "name": "📌 Título",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -192,
+        -256
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 🧪 Modo Teste vs Produção\n\n**Teste** (botão 'Test workflow')\n- Executa manualmente, 1 vez só\n- Webhook URL: `/webhook-test/{path}`\n- Workers NÃO processam — roda inline\n- Dados ficam visíveis no canvas\n\n**Produção** (toggle Ativo 🟢)\n- Executa no trigger automaticamente\n- Webhook URL: `/webhook/{path}`\n- Workers processam via Redis (queue)\n- Static Data e banco sincronizados\n\n⚠️ Static Data tem race condition com workers em paralelo. Use banco (Postgres) em produção.",
+        "height": 444,
+        "width": 460,
+        "color": 4
+      },
+      "id": "9ccc8d8a-cd1d-4a20-8643-ffb7b90ff0e9",
+      "name": "📌 Dica: Modo Teste",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -192,
+        -96
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 📌 Pin Data\n\nTrava a saída de um nó com JSON fixo.\n\n**Como usar:**\n1. Execute o nó ao menos uma vez\n2. Clique no nó → ícone de pin 📌\n3. Saída fica congelada com esses dados\n\n**Quando usar:**\n- Desenvolver downstream sem re-disparar o trigger\n- Simular response de API externa\n- Testar fluxo de erro (cole JSON de erro)\n- Demo sem depender de sistema externo\n\n⚠️ Pin data NÃO vai para produção.\nRemova antes de ativar o workflow.",
+        "height": 444,
+        "width": 460,
+        "color": 4
+      },
+      "id": "3de7c867-a6c9-4b04-9bcc-db366908f87a",
+      "name": "📌 Dica: Pin Data",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        304,
+        -96
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 🔣 Expressões — {{ }}\n\nDentro de qualquer campo do n8n:\n\n`{{ $json.nome }}`\n`{{ $json.endereco.cidade }}`\n`{{ $json.itens[0].preco }}`\n`{{ $json.preco * 1.1 }}`\n`{{ $json.nome.toUpperCase() }}`\n`{{ $now.toISO() }}`\n`{{ DateTime.now().plus({ days: 7 }).toISO() }}`\n`{{ !!$json.ativo }}`\n`{{ $json.lista?.length ?? 0 }}`\n`{{ JSON.stringify($json) }}`\n\nTudo entre `{{ }}` é **JavaScript puro**.\nDatas usam a lib **Luxon** (DateTime).\n\n💡 Ctrl+Space abre autocomplete de variáveis.",
+        "height": 444,
+        "width": 460,
+        "color": 4
+      },
+      "id": "7e3345ae-6dfc-4570-b904-0935e619f0e1",
+      "name": "📌 Dica: Expressões",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        784,
+        -96
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 🔗 Code Node — Referências\n\n`$json.campo`  — item atual\n`$input.first().json.campo`\n`$input.all()`  — todos os items\n\n**Outro nó pelo nome:**\n`$('Nome do Nó').item.json.campo`\n`$('Nome do Nó').first().json`\n`$('Nome do Nó').all()`\n\n**Contexto:**\n`$workflow.name`\n`$workflow.id`\n`$env.MINHA_VAR`\n`$now`  — DateTime Luxon\n`$execution.id`\n\n**Persistência entre execuções:**\n`const s = $getWorkflowStaticData('global');`\n`s.chave = 'valor';`  — salva\n`s.chave;`  — lê\n\n**Retorno obrigatório:**\n`return [{ json: { campo: valor } }]`",
+        "height": 444,
+        "width": 460,
+        "color": 4
+      },
+      "id": "3fa19192-a22c-441d-b6bd-7abed0344fc1",
+      "name": "📌 Dica: Code Node",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1264,
+        -96
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## ⚡ Triggers — Como o workflow começa\n\nCada workflow precisa de exatamente **1 trigger ativo**. Sem trigger ativo, nada executa automaticamente.\n\n• **Manual Trigger** → Executa pelo botão 'Test workflow'. Para desenvolvimento ou execução sob demanda.\n• **Webhook** → Recebe requisições HTTP (POST/GET/PATCH/etc). Principal porta de entrada de APIs externas, formulários e zapier-style integrations.\n• **Schedule Trigger** → Executa por cron ou intervalo fixo. Ex: 'todo dia às 06:00', 'a cada 30 minutos'.\n• **Email Trigger (IMAP)** → Dispara ao receber email novo. Faz polling no servidor IMAP no intervalo configurado.",
+        "height": 180,
+        "width": 1960,
+        "color": 3
+      },
+      "id": "b6bbd8e2-2f9d-446b-b271-b74041211130",
+      "name": "📌 Seção: Triggers",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -192,
+        400
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "cbd62ab5-d093-4e12-b26b-6cbf162cd1a5",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -208,
+        656
+      ]
+    },
+    {
+      "parameters": {
+        "path": "exemplo",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "38f777f0-168e-4651-a646-e60ac887cb73",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        656
+      ],
+      "webhookId": "aula00-exemplo"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours"
+            }
+          ]
+        }
+      },
+      "id": "4653bbc8-1323-463e-8d3a-3b34288e23d9",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        208,
+        656
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "2288ecaf-4276-4064-89fd-2854915b87f3",
+      "name": "Email Trigger (IMAP)",
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2,
+      "position": [
+        400,
+        656
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 🔀 Flow Control — Lógica e ramificações\n\nControla COMO e QUANDO os dados percorrem o fluxo.\n\n• **IF** → Divide em TRUE/FALSE baseado em condições. Saída 1=true, Saída 2=false. Suporta AND/OR entre múltiplas condições.\n• **Switch** → Roteamento com N saídas. Cada saída corresponde a um valor ou regra — como um switch/case.\n• **Loop Over Items** → Processa items em lotes (batch size configurável). Controle manual de volume por iteração.\n• **Wait** → Pausa o fluxo por um tempo fixo ou até receber sinal via webhook de retomada.\n• **Stop and Error** → Lança um erro customizado e interrompe o fluxo. Para validações de negócio e guards.\n• **No Op** → Não faz nada. Usado para organizar o canvas visualmente, como ponto de merge visual.",
+        "height": 200,
+        "width": 1960,
+        "color": 7
+      },
+      "id": "57663434-a132-4a1b-a0e2-d4f9b295f334",
+      "name": "📌 Seção: Flow Control",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        864
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "40033670-6d05-464f-a10b-da3ec90e3c18",
+      "name": "IF",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -224,
+        1136
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "leftValue": "",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "3f689bab-143a-4423-a8fd-740ad47125a9",
+      "name": "Switch",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -16,
+        1136
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "5ff88807-9d78-4d7c-b8fc-cfba94c6af5c",
+      "name": "Loop Over Items",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        192,
+        1136
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "b705750c-b737-4e2c-9e86-fffe44429705",
+      "name": "Wait",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        384,
+        1136
+      ],
+      "webhookId": "e10f4731-d230-4721-8f9f-26f510f6df5b"
+    },
+    {
+      "parameters": {
+        "errorMessage": "Erro customizado aqui"
+      },
+      "id": "8fa74561-67ea-4b78-9495-d8ff308bc4c2",
+      "name": "Stop and Error",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        592,
+        1136
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "052e6b0c-7f99-470e-aba3-9dfb1b7469b0",
+      "name": "No Op",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        784,
+        1136
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 🔧 Data Manipulation — Transforma os dados\n\nTodos os nós trabalham com arrays de items: `[{ json: {...} }, ...]`.\n\n• **Set / Edit Fields** → Adiciona, remove ou renomeia campos por GUI. Suporta expressões. O mais usado do n8n.\n• **Code** → JavaScript puro. Poder total: loops, regex, lógica complexa, múltiplos retornos. Use quando Set não basta.\n• **Merge** → Combina saídas de 2 nós (modes: Append, Merge By Index, Merge By Key, Choose Branch, etc).\n• **Split Out** → Explode array em items individuais. `[{lista:[1,2,3]}]` vira 3 items separados.\n• **Aggregate** → Agrupa múltiplos items em 1 item com array. Inverso do Split Out.\n• **Filter** → Remove items que não passam na condição. Não cria branch — só passa adiante quem satisfaz.\n• **Sort** → Ordena items por campo(s) (ASC/DESC). Suporta ordenação múltipla.\n• **Remove Duplicates** → Deduplica items por campo(s) chave. Mantém primeiro ou último.",
+        "height": 268,
+        "width": 1960,
+        "color": 4
+      },
+      "id": "a0aca755-6aea-4db7-9132-73fa133a8e29",
+      "name": "📌 Seção: Data Manipulation",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -224,
+        1312
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": []
+        },
+        "options": {}
+      },
+      "id": "78271482-ef6e-4551-b596-25ed05feb045",
+      "name": "Edit Fields (Set)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -208,
+        1696
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Poder total — JavaScript puro\n// Acesso a todos os items do input:\nconst items = $input.all();\n\nreturn items.map(item => ({\n  json: {\n    ...item.json,\n    processado: true\n  }\n}));"
+      },
+      "id": "6044e9ff-f907-4ea7-aa4e-4015560a6cea",
+      "name": "Code",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        0,
+        1696
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "91e40723-efb3-45f9-a69a-534e155b7376",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        208,
+        1696
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "array",
+        "options": {}
+      },
+      "id": "fc88cad4-7308-45b7-9c3e-b56cbde81430",
+      "name": "Split Out",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        400,
+        1696
+      ]
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "id": "46928b39-f865-4997-a176-a1885663fc1f",
+      "name": "Aggregate",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        608,
+        1696
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "8b309791-522d-4040-a690-c8a9287f6199",
+      "name": "Filter",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        800,
+        1696
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "dee83a3d-30e4-4aa2-b14a-c91a40357e5f",
+      "name": "Sort",
+      "type": "n8n-nodes-base.sort",
+      "typeVersion": 1,
+      "position": [
+        1008,
+        1696
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "f94405e4-1a13-43e5-a7cf-364d23ce3944",
+      "name": "Remove Duplicates",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 1.1,
+      "position": [
+        1200,
+        1696
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 🌐 HTTP & Webhooks — Comunicação externa\n\n• **HTTP Request** → Chama qualquer API REST/HTTP. Suporta todos métodos, headers, auth (basic, bearer, OAuth), query params, form-data, JSON body. Use 'Test Step' para inspecionar responses antes de mapear campos.\n• **Respond to Webhook** → Envia resposta HTTP para o cliente que chamou o Webhook trigger. Requer Webhook com `responseMode: responseNode`. Roda uma vez com o primeiro item.\n• **GraphQL** → Faz queries e mutations GraphQL com variáveis. Geração automática de schema disponível. Alternativa struct ao HTTP Request para APIs GraphQL.",
+        "height": 180,
+        "width": 1960,
+        "color": 6
+      },
+      "id": "1abb8715-f39b-4432-bdf8-bbb7cda7cdc3",
+      "name": "📌 Seção: HTTP & Webhooks",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -224,
+        1904
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://api.exemplo.com/dados",
+        "options": {}
+      },
+      "id": "a7e1f9e4-d0c0-40d2-ac29-e0864330246e",
+      "name": "HTTP Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -208,
+        2176
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "37f5a493-bba1-4a0f-a3f0-5abb2bc8f427",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        2176
+      ]
+    },
+    {
+      "parameters": {
+        "endpoint": "https://api.exemplo.com/graphql",
+        "query": "{ hello }"
+      },
+      "id": "6ba62452-eb9a-418a-9cda-0e4c7256e81c",
+      "name": "GraphQL",
+      "type": "n8n-nodes-base.graphql",
+      "typeVersion": 1,
+      "position": [
+        208,
+        2176
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 🗄️ Databases — Persistência de dados\n\nConecte com bancos e planilhas. **Crie a credencial uma vez** e reuse em todos os nós do mesmo banco. Nunca coloque senha direto nos nós.\n\n• **Postgres** → SELECT, INSERT, UPDATE, DELETE, Upsert, Execute Query. Principal banco deste workshop. Suporte a parâmetros `$1, $2` para evitar SQL injection.\n• **MySQL** → Mesmas operações para MySQL/MariaDB. Troca Postgres pela credencial MySQL.\n• **Redis** → GET/SET/HSET/LPUSH/EXPIRE/etc. Cache, contadores, pub-sub e filas rápidas.\n• **Google Sheets** → Lê e escreve planilhas como se fossem tabelas. Ótimo como banco simples para MVPs.\n• **MongoDB** → Document store. Find, InsertOne, UpdateMany com filtros e projections MongoDB.",
+        "height": 216,
+        "width": 1960,
+        "color": 3
+      },
+      "id": "b8df2039-81bd-4671-889c-03b5c77a8f5e",
+      "name": "📌 Seção: Databases",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        2352
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "select",
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        }
+      },
+      "id": "5181cb1a-d9d2-4a8a-8cfa-16f7caae70fe",
+      "name": "Postgres",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        -208,
+        2672
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "select",
+        "table": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        }
+      },
+      "id": "0a8829d4-9852-41da-a8f8-fa408bb765ee",
+      "name": "MySQL",
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.4,
+      "position": [
+        0,
+        2672
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "options": {}
+      },
+      "id": "917aa3f3-e569-40f4-bb0f-9b201bfda7f6",
+      "name": "Redis",
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        208,
+        2672
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        }
+      },
+      "id": "3ac6e061-cd57-4e97-9643-388170a5e946",
+      "name": "Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        400,
+        2672
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "0b76d618-20ab-4d3d-88c6-cb7d3582886d",
+      "name": "MongoDB",
+      "type": "n8n-nodes-base.mongoDb",
+      "typeVersion": 1,
+      "position": [
+        608,
+        2672
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 📨 Communication — Notificações e mensagens\n\n• **Telegram** → Envia/recebe mensagens, fotos, documentos via Bot API. Ideal para alertas de erro em produção e notificações de negócio.\n• **Slack** → Manda mensagens em canais e DMs. Suporte a blocos, attachments, threading e reações.\n• **Send Email** → Envia email via SMTP ou serviço (Gmail, SendGrid, etc). HTML ou texto plano.\n• **Discord** → Envia mensagens em canais via webhook ou bot. Usado para notificações de dev e comunidades.\n\n💡 Padrão: coloque Telegram/Slack nos error handlers para ser notificado em tempo real de falhas em produção.",
+        "height": 196,
+        "width": 1960
+      },
+      "id": "8e74f5b7-f8ce-4a61-a061-c3e3182ad1a8",
+      "name": "📌 Seção: Communication",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -224,
+        2912
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "SEU_CHAT_ID",
+        "text": "Mensagem de teste",
+        "additionalFields": {}
+      },
+      "id": "bba7289d-194c-40fc-9f00-7efafe8315a2",
+      "name": "Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -208,
+        3152
+      ],
+      "webhookId": "3fd2197a-9aec-4f1b-af3f-c54da4f70820"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "CHANNEL_ID",
+          "mode": "id"
+        },
+        "text": "Mensagem",
+        "otherOptions": {}
+      },
+      "id": "5a21eec1-06df-4b65-82c9-1382d8f5b4c5",
+      "name": "Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        3152
+      ],
+      "webhookId": "b795d11e-0c4b-45dd-96af-4f2b0bd876d6"
+    },
+    {
+      "parameters": {
+        "fromEmail": "sender@exemplo.com",
+        "toEmail": "destinatario@exemplo.com",
+        "subject": "Assunto",
+        "emailFormat": "text",
+        "text": "Corpo do email",
+        "options": {}
+      },
+      "id": "1c8690c3-c593-4492-b843-3def2d3df76e",
+      "name": "Send Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        208,
+        3152
+      ],
+      "webhookId": "e84f67f5-6221-4c00-b697-a01a71c15958"
+    },
+    {
+      "parameters": {
+        "guildId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "options": {}
+      },
+      "id": "e60decac-9a62-4165-932a-4db71fa69d79",
+      "name": "Discord",
+      "type": "n8n-nodes-base.discord",
+      "typeVersion": 2,
+      "position": [
+        400,
+        3152
+      ],
+      "webhookId": "56e67ea4-2bb0-471c-872a-eff0736dab47"
+    },
+    {
+      "parameters": {
+        "content": "## 🤖 AI & LangChain — Inteligência artificial\n\nn8n tem integração nativa com LangChain. Agents, chains, memory e tools são conectáveis diretamente ao fluxo.\n\n• **AI Agent** → Agente autônomo com tools. Recebe um prompt, decide qual ferramenta usar, executa e retorna resultado. Conecte nós n8n como tools (ex: HTTP Request, Postgres) para dar capacidades ao agente.\n• **OpenAI** → Acesso direto à API: chat completions, embeddings, imagens (DALL-E), transcrição (Whisper). Mais controle que o Agent.\n• **Chat Trigger** → Trigger que expõe interface de chat no n8n. Ponto de entrada para chatbots e assistentes.\n• **Embeddings OpenAI** → Gera vetores numéricos (embeddings) para busca semântica. Usado com Vector Stores e Retrieval.\n\n💡 Fluxo básico de chatbot: Chat Trigger → AI Agent (com OpenAI como LLM) → Respond to Webhook.",
+        "height": 216,
+        "width": 1960,
+        "color": 2
+      },
+      "id": "f1fdda62-7009-4cca-ba65-4c74439cf128",
+      "name": "📌 Seção: AI & LangChain",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -224,
+        3360
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "5cb15609-fb83-44b9-b58c-ce8865224fd9",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        -224,
+        3632
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "chat"
+      },
+      "id": "da7aa227-2eeb-4b5b-98a2-0d6d3f4b880b",
+      "name": "OpenAI",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        -16,
+        3632
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "309292a9-c7b9-41eb-b9c8-0b630e0fa407",
+      "name": "Chat Trigger",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        192,
+        3632
+      ],
+      "webhookId": "aula00-chat"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "ec6c424e-0f68-4cc9-b817-f49582cefe72",
+      "name": "Embeddings OpenAI",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        384,
+        3632
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {},
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "58565109-254f-4add-b409-68ce81cb6f9e",
+  "meta": {
+    "instanceId": "08e2d0dfd8aa9418ad89d1d8d6753f5fa53ec76960c346b620073cab6e548c07"
+  },
+  "id": "0bIC3itDOIVPHSQR",
+  "tags": []
+}

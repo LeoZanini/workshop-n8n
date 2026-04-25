@@ -1,0 +1,156 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "### 7️⃣  POST /otp-verificar\n\n**Recebe:** `{ \"phone\": \"...\", \"code\": \"483921\" }`\n\nFluxo simples — lê o Static Data e compara.\n\nCasos cobertos:\n- Campo ausente → erro 400\n- Entrada não encontrada → \"solicite um novo\"\n- Expirado (Date.now > expiresAt) → deleta + erro\n- Incorreto → erro\n- Correto → **deleta** (uso único) + responde `ok: true`",
+        "height": 290,
+        "width": 500,
+        "color": 3
+      },
+      "id": "bdd67f42-3858-4fab-b3dd-b41d41ce0b07",
+      "name": "📌 Verificar Flow",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        576,
+        784
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body;\nlet phone = String(body.phone).replace(/\\D/g, '');\nif (phone.length === 10 || phone.length === 11) phone = '55' + phone;\nconst code = String(body.code);\nreturn [{ json: { phone, code } }];"
+      },
+      "id": "eb0cfa8e-6adc-457d-9bd3-1cb63361a546",
+      "name": "normaliza telefone1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        560,
+        1104
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT code FROM otp_codes WHERE phone = '{{ $json.phone }}' AND expires_at > EXTRACT(EPOCH FROM NOW()) * 1000 LIMIT 1;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        768,
+        1104
+      ],
+      "id": "92829c96-1e9a-4769-aa7a-e244376f8286",
+      "name": "Execute a SQL query",
+      "credentials": {
+        "postgres": {
+          "id": "sLy9viZr2g0QWlxm",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "6fc2240e-5fb3-47e3-91fd-a6c85383e3e1",
+      "name": "Responde resultado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1216,
+        1104
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const dbRow = $('Execute a SQL query').first()?.json;\nconst inputCode = String($('normaliza telefone1').item.json.code);\nconst phone = $('normaliza telefone1').item.json.phone;\n\nif (!dbRow?.code) {\n  return [{ json: { ok: false, error: 'Código não encontrado ou expirado.' } }];\n}\n\nif (dbRow.code !== inputCode) {\n  return [{ json: { ok: false, error: 'Código incorreto. Tente novamente.' } }];\n}\n\nreturn [{ json: { ok: true, phone, message: 'Autenticado com sucesso! 🎉' } }];"
+      },
+      "id": "32619454-ea12-408d-8093-6720bf2b7f62",
+      "name": "Verifica Código OTP",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        976,
+        1104
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "otp-verificar",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "ee5f9acf-1f91-4e96-ae80-b2505e742e2f",
+      "name": "POST /otp-verificar",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        336,
+        1104
+      ],
+      "webhookId": "aula04-otp-verificar"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "normaliza telefone1": {
+      "main": [
+        [
+          {
+            "node": "Execute a SQL query",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute a SQL query": {
+      "main": [
+        [
+          {
+            "node": "Verifica Código OTP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verifica Código OTP": {
+      "main": [
+        [
+          {
+            "node": "Responde resultado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "POST /otp-verificar": {
+      "main": [
+        [
+          {
+            "node": "normaliza telefone1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "d8e54e9e-ed2f-4a22-b282-8d73f8c2abfe",
+  "meta": {
+    "instanceId": "08e2d0dfd8aa9418ad89d1d8d6753f5fa53ec76960c346b620073cab6e548c07"
+  },
+  "id": "5POwb2kWmGFuEAXJ",
+  "tags": []
+}
