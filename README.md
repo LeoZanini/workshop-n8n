@@ -2,20 +2,46 @@
 
 Ambiente completo do workshop com n8n em queue mode, PostgreSQL, Redis e Evolution API — tudo em um único `docker compose up`.
 
+> **Windows:** abra o Docker Desktop antes de rodar os comandos abaixo.
+
+**macOS / Linux:**
 ```bash
 git clone https://github.com/LeoZanini/workshop-n8n.git
 cd workshop-n8n
 cp .env.example .env
 docker compose up -d
-# n8n:          http://localhost:5678
-# Evolution API: http://localhost:8080
+```
+
+**Windows (PowerShell):**
+```powershell
+git clone https://github.com/LeoZanini/workshop-n8n.git
+cd workshop-n8n
+Copy-Item .env.example .env
+docker compose up -d
+```
+
+```
+n8n:           http://localhost:5678
+Evolution API: http://localhost:8080
 ```
 
 ---
 
 ## Pré-requisitos
 
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) instalado e em execução (disponível para Windows, macOS e Linux)
+### Windows e macOS
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) instalado
+- **Docker Desktop deve estar aberto e rodando** antes de qualquer comando Docker (verifique o ícone na bandeja do sistema — deve estar verde/ativo)
+
+### Linux
+- Docker Engine + plugin Compose (sem necessidade de Docker Desktop):
+
+```bash
+# Ubuntu/Debian
+sudo apt update && sudo apt install -y docker.io docker-compose-plugin
+sudo usermod -aG docker $USER   # adiciona seu usuário ao grupo docker
+newgrp docker                   # aplica sem precisar fazer logout
+```
 
 ---
 
@@ -23,6 +49,7 @@ docker compose up -d
 
 ### 1. Clone o repositório
 
+**Windows (PowerShell) / macOS / Linux:**
 ```bash
 git clone https://github.com/LeoZanini/workshop-n8n.git
 cd workshop-n8n
@@ -30,6 +57,12 @@ cd workshop-n8n
 
 ### 2. Crie o arquivo de variáveis de ambiente
 
+**Windows (PowerShell):**
+```powershell
+Copy-Item .env.example .env
+```
+
+**macOS / Linux:**
 ```bash
 cp .env.example .env
 ```
@@ -147,4 +180,39 @@ A pasta [`workflows/`](./workflows/) contém os fluxos prontos de cada aula em f
 workflows/
   aula-01-hello-world.json     ← primeiro workflow, só pra testar
   aula-02-http-request.json    ← chamando uma API externa
+```
+
+---
+
+## Troubleshooting
+
+### `open //./pipe/dockerDesktopLinuxEngine: O sistema não pode encontrar o arquivo especificado` (Windows)
+
+O Docker Desktop não está rodando. Abra o Docker Desktop pela bandeja do sistema ou pelo menu Iniciar e aguarde o ícone ficar verde antes de rodar `docker compose up -d`.
+
+### `permission denied while trying to connect to the Docker daemon socket` (Linux)
+
+Seu usuário não está no grupo `docker`. Rode:
+```bash
+sudo usermod -aG docker $USER
+newgrp docker
+```
+
+### `port is already allocated` — porta 5678 ou 8080 em uso
+
+Algum outro processo está usando a porta. Para identificar:
+```bash
+# Linux/macOS
+lsof -i :5678
+
+# Windows (PowerShell)
+netstat -ano | findstr :5678
+```
+Encerre o processo conflitante ou edite o `.env` para trocar a porta.
+
+### Containers sobem mas o n8n não abre no navegador
+
+Aguarde ~30 segundos — o PostgreSQL precisa inicializar antes do n8n conectar. Verifique:
+```bash
+docker compose logs -f n8n
 ```
